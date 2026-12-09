@@ -36,6 +36,12 @@ struct WallpaperConfig: Codable, Equatable {
   var showTimezoneBand: Bool = true
   var showTimezoneBoundaries: Bool = true
 
+  /// Draw the card's Sun and Moon glyphs (Moon with its phase) where
+  /// each is overhead. Off by default: the app auto-updates, so
+  /// existing wallpapers don't change until the user turns them on.
+  var showSunMarker: Bool = false
+  var showMoonMarker: Bool = false
+
   // MARK: – Clock (main wall-clock readout)
 
   /// Which corner of the map the main clock readout sits in (or
@@ -176,6 +182,7 @@ struct WallpaperConfig: Codable, Equatable {
   enum CodingKeys: String, CodingKey {
     case centerMode, manualLatitude, manualLongitude, aspectFit
     case showTimezoneBand, showTimezoneBoundaries
+    case showSunMarker, showMoonMarker
     case clockPosition, clockSource, manualTimezone, showUTC
     case markers, showHomeMarker, showHomeMarkerLabel
     case showHomeName, showHomeTime, showHomeDate, homeLabel
@@ -202,6 +209,8 @@ struct WallpaperConfig: Codable, Equatable {
     self.aspectFit = try c.decodeIfPresent(AspectFit.self, forKey: .aspectFit) ?? d.aspectFit
     self.showTimezoneBand = try c.decodeIfPresent(Bool.self, forKey: .showTimezoneBand) ?? d.showTimezoneBand
     self.showTimezoneBoundaries = try c.decodeIfPresent(Bool.self, forKey: .showTimezoneBoundaries) ?? d.showTimezoneBoundaries
+    self.showSunMarker = try c.decodeIfPresent(Bool.self, forKey: .showSunMarker) ?? d.showSunMarker
+    self.showMoonMarker = try c.decodeIfPresent(Bool.self, forKey: .showMoonMarker) ?? d.showMoonMarker
     self.clockPosition = try c.decodeIfPresent(ClockPosition.self, forKey: .clockPosition) ?? d.clockPosition
     self.clockSource = try c.decodeIfPresent(ClockSource.self, forKey: .clockSource) ?? d.clockSource
     self.manualTimezone = try c.decodeIfPresent(String.self, forKey: .manualTimezone) ?? d.manualTimezone
@@ -256,6 +265,8 @@ struct WallpaperConfig: Codable, Equatable {
     if let v = pd.aspectFit { out.aspectFit = v }
     if let v = pd.showTimezoneBand { out.showTimezoneBand = v }
     if let v = pd.showTimezoneBoundaries { out.showTimezoneBoundaries = v }
+    if let v = pd.showSunMarker { out.showSunMarker = v }
+    if let v = pd.showMoonMarker { out.showMoonMarker = v }
     if let v = pd.clockPosition { out.clockPosition = v }
     if let v = pd.clockSource { out.clockSource = v }
     if let v = pd.manualTimezone { out.manualTimezone = v }

@@ -38,6 +38,11 @@ struct PerDisplaySettings: Codable, Equatable {
   var showHomeMarker: Bool? = nil
   var homeLabel: String? = nil
 
+  // MARK: – Sun and Moon
+
+  var showSunMarker: Bool? = nil
+  var showMoonMarker: Bool? = nil
+
   // MARK: – Markers
 
   /// This display's marker list. Optional like every other
@@ -58,6 +63,7 @@ struct PerDisplaySettings: Codable, Equatable {
     case showTimezoneBand, showTimezoneBoundaries
     case clockPosition, clockSource, manualTimezone, showUTC
     case showHomeMarker, homeLabel
+    case showSunMarker, showMoonMarker
     case markers
     /// Disambiguates a deliberate empty markers list from the
     /// empty arrays the pre-Optional wipe bug persisted — see
@@ -83,6 +89,8 @@ struct PerDisplaySettings: Codable, Equatable {
     self.showUTC = try c.decodeIfPresent(Bool.self, forKey: .showUTC)
     self.showHomeMarker = try c.decodeIfPresent(Bool.self, forKey: .showHomeMarker)
     self.homeLabel = try c.decodeIfPresent(String.self, forKey: .homeLabel)
+    self.showSunMarker = try c.decodeIfPresent(Bool.self, forKey: .showSunMarker)
+    self.showMoonMarker = try c.decodeIfPresent(Bool.self, forKey: .showMoonMarker)
     // Healing decode for the pre-Optional bug: entries that were
     // accidentally materialized with an empty markers array (the
     // old override-binding wiped markers on any unrelated edit)
@@ -117,6 +125,8 @@ struct PerDisplaySettings: Codable, Equatable {
     try c.encodeIfPresent(showUTC, forKey: .showUTC)
     try c.encodeIfPresent(showHomeMarker, forKey: .showHomeMarker)
     try c.encodeIfPresent(homeLabel, forKey: .homeLabel)
+    try c.encodeIfPresent(showSunMarker, forKey: .showSunMarker)
+    try c.encodeIfPresent(showMoonMarker, forKey: .showMoonMarker)
     try c.encodeIfPresent(markers, forKey: .markers)
     if let m = markers, m.isEmpty {
       try c.encode(true, forKey: .markersExplicitlyEmpty)
@@ -139,6 +149,8 @@ struct PerDisplaySettings: Codable, Equatable {
     showUTC == nil &&
     showHomeMarker == nil &&
     homeLabel == nil &&
+    showSunMarker == nil &&
+    showMoonMarker == nil &&
     markers == nil
   }
 }

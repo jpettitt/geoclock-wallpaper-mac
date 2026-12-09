@@ -34,7 +34,7 @@ Requires macOS 13.0 or later. Universal binary — Intel and Apple
 Silicon both supported. On first launch the app appears as a 🌍 in
 the menu bar (no Dock icon, `LSUIElement = YES`). Use the menu's
 **Settings…** entry to configure markers, refresh cadence, home
-marker, and aspect-fit mode.
+marker, the Sun and Moon, and aspect-fit mode.
 
 ## Screensaver
 

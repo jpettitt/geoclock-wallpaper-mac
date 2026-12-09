@@ -275,4 +275,75 @@ final class WallpaperConfigTests: XCTestCase {
     XCTAssertEqual(back.homeLabel, "Office")
     XCTAssertEqual(back.markers?.map(\.label), ["A", "B"])
   }
+
+  // MARK: – Sun and Moon
+
+  func testSunMoon_offForNewAndLegacyConfigs() throws {
+    // Off by default so an auto-update leaves existing wallpapers
+    // unchanged.
+    XCTAssertFalse(WallpaperConfig.defaults.showSunMarker)
+    XCTAssertFalse(WallpaperConfig.defaults.showMoonMarker)
+    var legacy = WallpaperConfig()
+    legacy.showUTC = false
+    var json = try JSONSerialization.jsonObject(
+      with: encoder.encode(legacy)) as! [String: Any]
+    json.removeValue(forKey: "showSunMarker")
+    json.removeValue(forKey: "showMoonMarker")
+    let c = try decoder.decode(
+      WallpaperConfig.self, from: JSONSerialization.data(withJSONObject: json))
+    XCTAssertFalse(c.showSunMarker)
+    XCTAssertFalse(c.showMoonMarker)
+    XCTAssertFalse(c.showUTC, "other saved fields must survive")
+  }
+
+  func testSunMoon_roundtrip() throws {
+    var c = WallpaperConfig()
+    c.showSunMarker = true
+    c.showMoonMarker = true
+    let back = try decoder.decode(WallpaperConfig.self, from: encoder.encode(c))
+    XCTAssertTrue(back.showSunMarker)
+    XCTAssertTrue(back.showMoonMarker)
+  }
+
+  func testResolved_sunMoonOverridesPerDisplay() {
+    var cfg = WallpaperConfig.defaults
+    cfg.showSunMarker = false
+    cfg.showMoonMarker = true
+    cfg.perDisplayEnabled = true
+    var pd = PerDisplaySettings()
+    pd.showSunMarker = true
+    pd.showMoonMarker = false
+    cfg.perDisplaySettings["uuid-1"] = pd
+    var sunOnly = PerDisplaySettings()
+    sunOnly.showSunMarker = true
+    cfg.perDisplaySettings["uuid-2"] = sunOnly
+
+    let r = cfg.resolved(forDisplay: "uuid-1")
+    XCTAssertTrue(r.showSunMarker)
+    XCTAssertFalse(r.showMoonMarker)
+    let r2 = cfg.resolved(forDisplay: "uuid-2")
+    XCTAssertTrue(r2.showSunMarker)
+    XCTAssertTrue(r2.showMoonMarker, "nil override inherits the global value")
+    let other = cfg.resolved(forDisplay: "uuid-3")
+    XCTAssertFalse(other.showSunMarker)
+    XCTAssertTrue(other.showMoonMarker)
+  }
+
+  func testPerDisplaySettings_sunMoonRoundtripAndIsEmpty() throws {
+    var pd = PerDisplaySettings()
+    pd.showMoonMarker = false
+    XCTAssertFalse(pd.isEmpty, "a Hide override is an override")
+    let back = try decoder.decode(PerDisplaySettings.self, from: encoder.encode(pd))
+    XCTAssertEqual(back.showMoonMarker, false)
+    XCTAssertNil(back.showSunMarker)
+    pd.showMoonMarker = nil
+    XCTAssertTrue(pd.isEmpty)
+  }
+
+  func testMapLayerCSS_cropAddsNothing() {
+    // Crop is the card's own fit: the payload must stay as before.
+    XCTAssertEqual(WallpaperRenderer.mapLayerCSS(for: .cropOverflow), "")
+    XCTAssertFalse(WallpaperRenderer.mapLayerCSS(for: .letterbox).isEmpty)
+    XCTAssertFalse(WallpaperRenderer.mapLayerCSS(for: .stretch).isEmpty)
+  }
 }

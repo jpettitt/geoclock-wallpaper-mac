@@ -129,9 +129,8 @@ final class WallpaperRenderer: NSObject {
   private var readyTimeoutItem: DispatchWorkItem?
   private var pendingCompletion: ((Result<RenderOutput, RenderError>) -> Void)?
   /// CSS to inject into the card's shadow root after configure +
-  /// before snapshot. Always set to `overlayHidingCSS` for now;
-  /// kept as a stored property so future per-render overrides
-  /// can layer in.
+  /// before snapshot: `overlayHidingCSS` plus the overlay layer
+  /// rules for the render's aspect-fit mode.
   private var cssOverridePayload: String?
   /// SVG `preserveAspectRatio` attribute value to set on the
   /// card's `<svg>` after mount. Mirrors the user's aspect-fit
@@ -175,7 +174,8 @@ final class WallpaperRenderer: NSObject {
       // CSS hides the card's clock + markers (handled by the
       // Swift overlay) and removes the card's inline
       // aspect-ratio so the SVG can fill the card host.
-      self.cssOverridePayload = Self.overlayHidingCSS
+      self.cssOverridePayload =
+        Self.overlayHidingCSS + Self.mapLayerCSS(for: config.aspectFit)
       // preserveAspectRatio is an SVG attribute, not CSS, so
       // we set it via JS to honour the user's chosen
       // aspect-fit mode.
@@ -563,6 +563,33 @@ final class WallpaperRenderer: NSObject {
     case .stretch:      return "none"
     case .letterbox:    return "xMidYMid meet"
     case .cropOverflow: return "xMidYMid slice"
+    }
+  }
+
+  /// The card sizes its overlay layer (Sun, Moon) to the map box of
+  /// its own "xMidYMid slice" fit. The other modes change the svg's
+  /// fit, so the layer must change the same way or the glyphs drift
+  /// off their map points.
+  static func mapLayerCSS(for mode: AspectFit) -> String {
+    switch mode {
+    case .cropOverflow:
+      return ""
+    case .letterbox:
+      return """
+
+        .map-layer {
+          --geo-map-w: min(100cqw, 100cqh * var(--geo-frame-ar)) !important;
+        }
+        """
+    case .stretch:
+      return """
+
+        .map-layer {
+          inset: 0 !important;
+          width: auto !important;
+          aspect-ratio: auto !important;
+        }
+        """
     }
   }
 

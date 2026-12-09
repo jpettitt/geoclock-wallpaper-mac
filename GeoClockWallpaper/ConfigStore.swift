@@ -148,6 +148,8 @@ final class ConfigStore: ObservableObject {
     // hidden position so the card doesn't bother computing it.
     c["showTimezoneBand"] = cfg.showTimezoneBand
     c["showTimezoneBoundaries"] = cfg.showTimezoneBoundaries
+    c["showSunMarker"] = cfg.showSunMarker
+    c["showMoonMarker"] = cfg.showMoonMarker
     c["showHomeMarker"] = cfg.showHomeMarker
     c["showHomeMarkerLabel"] = cfg.showHomeMarkerLabel
     c["showUTC"] = cfg.clockPosition != .hidden && cfg.showUTC

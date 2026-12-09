@@ -146,6 +146,11 @@ locked in yet.
 
 ### Behavior
 
+- ⏳ **Sun and Moon markers** (card issue #17). Settings toggles
+  and per-display overrides are in, off by default; the letterbox
+  and stretch fits adjust the card's glyph layer to match the svg.
+  Shows nothing until WebAssets is re-synced to a card build with
+  `showSunMarker` / `showMoonMarker` (card v0.5.0).
 - ⏳ **Pause on battery.** Toggle in Settings; default off.
   Uses `IOPSCopyPowerSourcesInfo` to detect AC vs battery.
 - ⏳ **Quiet hours.** Optional schedule window during which

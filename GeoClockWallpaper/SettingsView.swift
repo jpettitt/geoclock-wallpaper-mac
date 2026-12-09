@@ -91,6 +91,8 @@ private struct MapSettingsTab: View {
       Section("Layers") {
         Toggle("Time-zone boundaries", isOn: $store.config.showTimezoneBoundaries)
         Toggle("Hour-of-day band", isOn: $store.config.showTimezoneBand)
+        Toggle("Sun position", isOn: $store.config.showSunMarker)
+        Toggle("Moon position and phase", isOn: $store.config.showMoonMarker)
       }
 
       Section("Desktop") {

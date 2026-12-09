@@ -50,6 +50,8 @@ struct PerDisplayConfigView: View {
         aspectFitRow
         showTimezoneBandRow
         showTimezoneBoundariesRow
+        showSunMarkerRow
+        showMoonMarkerRow
       }
 
       Section("Clock") {
@@ -191,6 +193,32 @@ struct PerDisplayConfigView: View {
     }
   }
 
+  private var showSunMarkerRow: some View {
+    HStack {
+      Picker("Sun", selection: override(\.showSunMarker)) {
+        Text("Inherit (\(store.config.showSunMarker ? "show" : "hide"))")
+          .tag(Optional<Bool>.none)
+        Text("Show").tag(Optional<Bool>.some(true))
+        Text("Hide").tag(Optional<Bool>.some(false))
+      }
+      .pickerStyle(.segmented)
+      resetButton(\.showSunMarker)
+    }
+  }
+
+  private var showMoonMarkerRow: some View {
+    HStack {
+      Picker("Moon", selection: override(\.showMoonMarker)) {
+        Text("Inherit (\(store.config.showMoonMarker ? "show" : "hide"))")
+          .tag(Optional<Bool>.none)
+        Text("Show").tag(Optional<Bool>.some(true))
+        Text("Hide").tag(Optional<Bool>.some(false))
+      }
+      .pickerStyle(.segmented)
+      resetButton(\.showMoonMarker)
+    }
+  }
+
   private var clockPositionRow: some View {
     HStack {
       Picker("Clock position", selection: override(\.clockPosition)) {
@@ -289,6 +317,8 @@ struct PerDisplayConfigView: View {
       pd.aspectFit != nil ||
       pd.showTimezoneBand != nil ||
       pd.showTimezoneBoundaries != nil ||
+      pd.showSunMarker != nil ||
+      pd.showMoonMarker != nil ||
       pd.clockPosition != nil ||
       pd.clockSource != nil ||
       pd.manualTimezone != nil ||
