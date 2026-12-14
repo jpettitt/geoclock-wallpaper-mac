@@ -149,7 +149,7 @@ locked in yet.
 - ✅ **Sun and Moon markers** (card issue #17). Settings toggles
   and per-display overrides, off by default; the letterbox and
   stretch fits adjust the card's marker layer to match the svg.
-  WebAssets synced to card v0.5.0-beta1.
+  WebAssets synced to card v0.5.0.
 - ⏳ **Pause on battery.** Toggle in Settings; default off.
   Uses `IOPSCopyPowerSourcesInfo` to detect AC vs battery.
 - ⏳ **Quiet hours.** Optional schedule window during which
